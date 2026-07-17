@@ -38,7 +38,7 @@ return ( <section className="min-h-screen flex items-center py-20" id="home">
   </a>
 
   <a
-    href="/BHOOMIKA_K.pdf"
+    href="/Bhoomika_K_Kotyan.pdf"
     target="_blank"
     rel="noopener noreferrer"
     className="px-8 py-4 rounded-full border border-blue-500 text-[var(--text-primary)] hover:bg-blue-500/10 transition duration-300 inline-block text-center"

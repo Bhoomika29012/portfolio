@@ -26,7 +26,7 @@ const projects = [
     description:
       "AI-powered cybersecurity system that detects phishing attacks from URLs, SMS messages and QR codes in real time.",
     image: "/images/phishing.jpg",
-    github: "https://github.com/yourusername/project2",
+    github: "https://github.com/Bhoomika29012/Major-Project.git",
     technologies: [
       "Python",
       "FastAPI",

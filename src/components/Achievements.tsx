@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Laptop, ScrollText } from "lucide-react";
@@ -92,6 +92,32 @@ export default function Achievements() {
   const [active, setActive] = useState("hackathons");
   const [selectedCert, setSelectedCert] = useState<any>(null);
   const [selectedChessImage, setSelectedChessImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sections = ["hackathons", "chess", "certifications"];
+    const observers: IntersectionObserver[] = [];
+
+    sections.forEach((key) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActive(key);
+          }
+        },
+        { threshold: 0.2 }
+      );
+      const el = document.getElementById(`section-${key}`);
+      if (el) observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section
       id="achievements"
@@ -123,7 +149,7 @@ export default function Achievements() {
         <div className="flex flex-wrap justify-center gap-6 mb-16">
 
           <button
-            onClick={() => setActive("hackathons")}
+            onClick={() => scrollToSection("section-hackathons")}
             className={`w-48 h-40 rounded-3xl border transition-all flex flex-col items-center justify-center
             ${
               active === "hackathons"
@@ -140,7 +166,7 @@ export default function Achievements() {
           </button>
 
           <button
-            onClick={() => setActive("chess")}
+            onClick={() => scrollToSection("section-chess")}
             className={`w-48 h-40 rounded-3xl border transition-all flex flex-col items-center justify-center
             ${
               active === "chess"
@@ -161,7 +187,7 @@ export default function Achievements() {
           </button>
 
           <button
-            onClick={() => setActive("certifications")}
+            onClick={() => scrollToSection("section-certifications")}
             className={`w-48 h-40 rounded-3xl border transition-all flex flex-col items-center justify-center
             ${
               active === "certifications"
@@ -181,9 +207,7 @@ export default function Achievements() {
 
         {/* Hackathons */}
 
-        {active === "hackathons" && (
-
-          <div className="space-y-24">
+          <div id="section-hackathons" className="space-y-24">
 
             {hackathons.map((item, index) => (
 
@@ -249,15 +273,7 @@ export default function Achievements() {
 
           </div>
 
-          
-
-
-
-        )}
-
-       {active === "chess" && (
-
-<section className="relative overflow-hidden">
+<section id="section-chess" className="relative overflow-hidden">
 
   {/* Background */}
 
@@ -562,11 +578,18 @@ export default function Achievements() {
 
 </section>
 
-)}
+<div id="section-certifications" className="space-y-10 overflow-hidden">
 
-{active === "certifications" && (
-
-<div className="space-y-10 overflow-hidden">
+  {/* Heading */}
+  <div className="text-center mb-10">
+    <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-primary)]">
+      My{" "}
+      <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+        Certifications
+      </span>
+    </h2>
+    <div className="w-24 h-1 bg-cyan-400 mx-auto mt-4 rounded-full"></div>
+  </div>
 
   <motion.div
     animate={{ x: ["0%", "-50%"] }}
@@ -668,8 +691,6 @@ export default function Achievements() {
   </motion.div>
 
 </div>
-
-)}
 
       </div>
       {selectedChessImage && (
